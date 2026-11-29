@@ -1,0 +1,10 @@
+# Engineering starting values for Gain Tuner, not measured actuator parameters.
+fix_base: true
+merge_fixed_joints: false
+collision_from_visuals: false
+allow_self_collision: false
+merge_mesh: false
+joint_drive_type: force
+joint_target_type: position
+override_joint_stiffness: 100.0
+override_joint_damping: 10.0

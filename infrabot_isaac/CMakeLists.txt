@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.16)
+project(infrabot_isaac)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
+install(FILES scripts/isaac_version.py scripts/env_isaac.sh DESTINATION lib/${PROJECT_NAME})
+install(PROGRAMS scripts/gen_controller_config.py scripts/import_urdf.py scripts/setup_action_graph.py DESTINATION lib/${PROJECT_NAME})
+
+if(BUILD_TESTING)
+  find_package(ament_cmake_pytest REQUIRED)
+  ament_add_pytest_test(test_generated_config test/test_generated_config.py)
+endif()
+ament_package()
