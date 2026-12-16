@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Isaac Sim offline checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  jazzy:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install offline test dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git cmake build-essential python3-colcon-common-extensions \
+            python3-yaml python3-pytest ros-jazzy-ament-cmake-pytest ros-jazzy-ament-cmake-python ros-jazzy-ament-index-python
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: src/infrabot-sim
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: YaolinDong/infrabot-description
+          ref: v0.1.1
+          path: src/infrabot-description
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: YaolinDong/infrabot-ros2
+          ref: v0.2.1
+          sparse-checkout: infrabot_bringup
+          path: src/infrabot-ros2
+          persist-credentials: false
+      - name: Install the published arm model and bringup configuration
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --packages-select infrabot_description infrabot_bringup \
+            --cmake-args -DBUILD_TESTING=OFF
+      - name: Build the Isaac package without Kit or a GPU
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          colcon build --packages-select infrabot_isaac
+      - name: Verify controller YAML, import settings and model resources
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          scripts=src/infrabot-sim/infrabot_isaac/scripts
+          bash -n "$scripts/env_isaac.sh"
+          python3 -m compileall -q "$scripts"
+          python3 -B "$scripts/gen_controller_config.py" --check
+          colcon test --packages-select infrabot_isaac --return-code-on-test-failure || { colcon test-result --verbose; exit 1; }
+          colcon test-result --verbose

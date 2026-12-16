@@ -4,6 +4,22 @@ English · [简体中文](README.zh-CN.md)
 
 InfraBot H7C uses the native Isaac Sim 6.2 ros2_control manager on Ubuntu 24.04 and ROS 2 Jazzy. Build infrabot_description 0.1.1, infrabot_bringup and infrabot_isaac in the ROS workspace.
 
+## Tool frames
+
+The importer uses the bare H7C URDF with `Link_flange` as the tip. It never queries a physical controller. An MCU calibration or [SDK tool profile](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/tools.md) does not add geometry, inertia or contacts to the USD stage. Leave `tool_profile` unset in MoveIt and RViz for this scene. To simulate an attachment, model its geometry and dynamics and validate the stage and planning model together.
+
+## Check the workspace without a GPU
+
+The [offline workflow](.github/workflows/ci.yml) uses the released description v0.1.1 and bringup from ROS 2 v0.2.1. In the ROS terminal, after building the workspace, run the following checks from its root. They verify the installed meshes, fixed-base import settings and seven-joint controller configuration. Run the separate headless check below to measure drift in Isaac Sim.
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+python3 -B src/infrabot-sim/infrabot_isaac/scripts/gen_controller_config.py --check
+colcon test --packages-select infrabot_isaac --return-code-on-test-failure
+colcon test-result --verbose
+```
+
 ## Environment
 
 Use two shells with the same local DDS domain. Set `WS` to the colcon workspace in both. This example assumes an isolated install layout. In a fresh Isaac terminal, activate the 6.2 pip environment and use the Jazzy libraries shipped inside the Isaac wheel.

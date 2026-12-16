@@ -4,6 +4,22 @@
 
 本包使用 Isaac Sim 6.2 的原生 ros2_control 管理器。系统采用 Ubuntu 24.04 和 ROS 2 Jazzy；先在工作区构建 infrabot_description 0.1.1、infrabot_bringup 和 infrabot_isaac。
 
+## 工具坐标系
+
+导入器使用以 `Link_flange` 为末端的 H7C 裸臂 URDF，不查询实机。MCU 标定和 [SDK 工具档案](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/tools.zh-CN.md)不会把工具外形、惯量或接触关系加入 USD 场景。当前场景请在 MoveIt 和 RViz 中省略 `tool_profile`，使用默认裸臂模型。若需仿真工具，请补充外形和动力学参数，再核对仿真与规划模型是否一致。
+
+## 无需 GPU 的工作区检查
+
+[离线工作流](.github/workflows/ci.yml)使用已发布的描述包 v0.1.1 和 ROS 2 v0.2.1 中的 bringup。编译完成后，在 ROS 终端进入工作区根目录运行以下命令，检查已安装的网格、固定基座导入参数和七轴控制器配置。要测量 Isaac Sim 中的基座漂移，还需运行下文的无界面仿真。
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+python3 -B src/infrabot-sim/infrabot_isaac/scripts/gen_controller_config.py --check
+colcon test --packages-select infrabot_isaac --return-code-on-test-failure
+colcon test-result --verbose
+```
+
 ## 环境
 
 使用两个终端，在两边将 `WS` 设为 colcon 工作区。下面采用独立安装前缀。Isaac 终端从干净的 shell 激活 6.2 pip 环境，用随包的 Jazzy 动态库。
