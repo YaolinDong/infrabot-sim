@@ -10,7 +10,9 @@ The importer uses the bare H7C URDF with `Link_flange` as the tip. It never quer
 
 ## Check the workspace without a GPU
 
-The [offline workflow](.github/workflows/ci.yml) uses the released description v0.1.1 and bringup from ROS 2 v0.2.1. In the ROS terminal, after building the workspace, run the following checks from its root. They verify the installed meshes, fixed-base import settings and seven-joint controller configuration. Run the separate headless check below to measure drift in Isaac Sim.
+The [offline workflow](.github/workflows/ci.yml) uses [infrabot-description v0.1.1](https://github.com/YaolinDong/infrabot-description/tree/v0.1.1) and [infrabot_bringup from infrabot-ros2 v0.2.2](https://github.com/YaolinDong/infrabot-ros2/tree/v0.2.2/infrabot_bringup). Isaac Sim uses the shared `infrabot_controllers.yaml`. The hardware trajectory tolerances and experimental lift from a rest apply only to the physical arm.
+
+After building the workspace, run these checks from its root in the ROS terminal. They verify the installed meshes, fixed-base import settings and seven-joint controller configuration. Run the separate headless check below to measure drift in Isaac Sim.
 
 ```bash
 source /opt/ros/jazzy/setup.bash

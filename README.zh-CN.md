@@ -10,7 +10,9 @@
 
 ## 无需 GPU 的工作区检查
 
-[离线工作流](.github/workflows/ci.yml)使用已发布的描述包 v0.1.1 和 ROS 2 v0.2.1 中的 bringup。编译完成后，在 ROS 终端进入工作区根目录运行以下命令，检查已安装的网格、固定基座导入参数和七轴控制器配置。要测量 Isaac Sim 中的基座漂移，还需运行下文的无界面仿真。
+[离线工作流](.github/workflows/ci.yml)使用 [infrabot-description v0.1.1](https://github.com/YaolinDong/infrabot-description/tree/v0.1.1) 和 [infrabot-ros2 v0.2.2 中的 infrabot_bringup](https://github.com/YaolinDong/infrabot-ros2/tree/v0.2.2/infrabot_bringup)。Isaac Sim 使用公共配置 `infrabot_controllers.yaml`。新版实机轨迹容差和从支架抬臂的试验仅适用于实体机械臂。
+
+编译完成后，在 ROS 终端进入工作区根目录运行以下命令，检查已安装的网格、固定基座导入参数和七轴控制器配置。要测量 Isaac Sim 中的基座漂移，还需运行下文的无界面仿真。
 
 ```bash
 source /opt/ros/jazzy/setup.bash

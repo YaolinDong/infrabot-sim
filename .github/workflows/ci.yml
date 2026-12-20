@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: YaolinDong/infrabot-ros2
-          ref: v0.2.1
+          ref: v0.2.2
           sparse-checkout: infrabot_bringup
           path: src/infrabot-ros2
           persist-credentials: false
